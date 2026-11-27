@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\AdminTransactionController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ConsultationController;
+use App\Http\Controllers\GameController;
 use App\Http\Controllers\MidtransWebhookController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
@@ -64,6 +65,9 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::get('/promo', [PublicController::class, 'promo'])->name('ads');
+
+// Board game fasilitator NLP (halaman mandiri, state di browser).
+Route::get('/game', [GameController::class, 'coachVehicle'])->name('game');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [UserController::class, 'dashboard'])->name('dashboard');
