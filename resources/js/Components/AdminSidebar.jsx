@@ -1,7 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
     LayoutDashboard, Package, FileBox, Receipt, Users,
-    MessageSquare, FileEdit, CreditCard, Bot, LogOut, ChevronRight, Menu, Megaphone, Settings, CalendarDays
+    MessageSquare, FileEdit, CreditCard, Bot, LogOut, ChevronRight, Menu, Megaphone, Settings, CalendarDays, Tag
 } from 'lucide-react';
 import { useContent } from '../Contexts/ContentContext';
 import { getStorageUrl } from '../Utils/helpers';
@@ -21,6 +21,12 @@ const menuGroups = [
             { href: route('admin.products.index'), icon: Package, label: 'Produk' },
             { href: route('admin.categories.index'), icon: FileBox, label: 'Kategori' },
             { href: route('admin.users.index'), icon: Users, label: 'Pengguna' },
+        ],
+    },
+    {
+        label: 'Data Master',
+        items: [
+            { href: route('admin.referral-codes.index'), icon: Tag, label: 'Kode Referral' },
         ],
     },
     {

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AdminConsultationController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminPaymentController;
 use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\Admin\AdminReferralCodeController;
 use App\Http\Controllers\Admin\AdminSettingController;
 use App\Http\Controllers\Admin\AdminTransactionController;
 use App\Http\Controllers\Admin\AdminUserController;
@@ -53,6 +54,7 @@ Route::get('/packages/{slug}', function ($slug) {
 // (guard di controller — produk non-donasi tetap wajib login).
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 Route::post('/checkout', [CheckoutController::class, 'process'])->middleware('throttle:10,1')->name('checkout.process');
+Route::post('/checkout/referral-code', [CheckoutController::class, 'applyReferral'])->middleware('throttle:20,1')->name('checkout.referral');
 Route::post('/checkout/verify/{transaction}', [CheckoutController::class, 'verify'])->middleware('throttle:10,1')->name('checkout.verify');
 
 // Magic link akses: login otomatis untuk akun tanpa password (checkout tamu).
@@ -137,6 +139,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('/settings/test-email', [AdminSettingController::class, 'testEmail'])->middleware('throttle:5,1')->name('settings.test-email');
         Route::post('/settings/reset-data', [AdminSettingController::class, 'resetData'])->name('settings.reset-data');
         Route::post('/settings/reset-stats', [AdminSettingController::class, 'resetStats'])->name('settings.reset-stats');
+
+        Route::get('/referral-codes', [AdminReferralCodeController::class, 'index'])->name('referral-codes.index');
+        Route::post('/referral-codes', [AdminReferralCodeController::class, 'store'])->name('referral-codes.store');
+        Route::put('/referral-codes/{referralCode}', [AdminReferralCodeController::class, 'update'])->name('referral-codes.update');
+        Route::patch('/referral-codes/{referralCode}/toggle', [AdminReferralCodeController::class, 'toggle'])->name('referral-codes.toggle');
+        Route::delete('/referral-codes/{referralCode}', [AdminReferralCodeController::class, 'destroy'])->name('referral-codes.destroy');
 
         Route::get('/payment', [AdminPaymentController::class, 'index'])->name('payment.index');
         Route::post('/payment', [AdminPaymentController::class, 'store'])->name('payment.store');

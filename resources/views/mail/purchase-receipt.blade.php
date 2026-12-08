@@ -318,6 +318,16 @@
         <!-- Total -->
         <div class="total-row">
             <table class="total-table" role="presentation" cellpadding="0" cellspacing="0" border="0">
+                @if((float) $transaction->discount_amount > 0)
+                <tr>
+                    <td class="total-label">Subtotal</td>
+                    <td class="total-amount" style="font-size:16px;font-weight:600;">Rp {{ number_format($transaction->total_amount + $transaction->discount_amount, 0, ',', '.') }}</td>
+                </tr>
+                <tr>
+                    <td class="total-label">Diskon{{ $transaction->referral_code ? ' ('.$transaction->referral_code.')' : '' }}</td>
+                    <td class="total-amount" style="font-size:16px;font-weight:600;color:#1f7a3f;">- Rp {{ number_format($transaction->discount_amount, 0, ',', '.') }}</td>
+                </tr>
+                @endif
                 <tr>
                     <td class="total-label">{{ (float) $transaction->total_amount <= 0 ? 'Total (Gratis)' : 'Total Pembayaran' }}</td>
                     <td class="total-amount">{{ (float) $transaction->total_amount <= 0 ? 'FREE' : 'Rp '.number_format($transaction->total_amount, 0, ',', '.') }}</td>

@@ -9,6 +9,7 @@ use App\Models\ConsultationAppointment;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
 use App\Models\User;
+use App\Services\ReferralDiscount;
 use App\Services\TransactionFinalizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -40,7 +41,7 @@ class CheckoutController extends Controller
         ]);
     }
 
-    public function process(Request $request, TransactionFinalizer $finalizer)
+    public function process(Request $request, TransactionFinalizer $finalizer, ReferralDiscount $referralDiscount)
     {
         $isGuest = $request->user() === null;
 
@@ -53,6 +54,7 @@ class CheckoutController extends Controller
             // Nominal donasi bebas (bukan whitelist): Rp 0 sampai batas wajar.
             'cart.*.donation_amount' => 'nullable|numeric|min:0|max:100000000',
             'active_trx' => 'nullable|string|max:40',
+            'referral_code' => 'nullable|string|max:40',
             'proof' => 'nullable|image|mimes:jpg,jpeg,png|max:5120|dimensions:max_width=8000,max_height=8000',
         ]);
 
@@ -89,19 +91,31 @@ class CheckoutController extends Controller
 
         $purpose = $isDonation ? Transaction::PURPOSE_DONATION : Transaction::PURPOSE_PRODUCT;
 
-        // Cabang klaim gratis: seluruh isi keranjang berharga Rp 0 (price == 0 dari DB).
-        // Tanpa metode bayar, tanpa Snap, tanpa upload bukti — langsung beri akses.
+        // Hitung potongan referral di server, setelah harga DB ditentukan.
+        $referral = $referralDiscount->resolve(
+            $validated['referral_code'] ?? null,
+            $linePrices,
+        );
+        $referralCode = $referral ? $referral['code']->code : null;
+        $discountAmount = $referral ? $referral['amount'] : 0;
+        $grandTotal = max(0, $grandTotal - $discountAmount);
+
+        // Cabang klaim gratis: total akhir Rp 0, baik karena produk memang gratis
+        // maupun karena kode referral 100%. Tanpa metode bayar, tanpa Snap, tanpa
+        // upload bukti — langsung beri akses.
         if ((int) $grandTotal === 0) {
             if (empty($user->phone)) {
                 $user->update(['phone' => $validated['phone']]);
             }
 
-            $transaction = DB::transaction(function () use ($user, $products, $purpose) {
+            $transaction = DB::transaction(function () use ($user, $products, $linePrices, $purpose, $referralCode, $discountAmount) {
                 $transaction = Transaction::create([
                     'transaction_code' => 'TRX-'.strtoupper(Str::random(8)),
                     'user_id' => $user->id,
                     'purpose' => $purpose,
                     'total_amount' => 0,
+                    'referral_code' => $referralCode,
+                    'discount_amount' => $discountAmount,
                     'status' => 'pending',
                 ]);
 
@@ -109,14 +123,18 @@ class CheckoutController extends Controller
                     TransactionItem::create([
                         'transaction_id' => $transaction->id,
                         'product_id' => $product->id,
-                        'price' => 0,
+                        'price' => $linePrices[$product->id],
                     ]);
                 }
 
                 return $transaction;
             });
 
-            $finalizer->apply($transaction, 'success', 'free_claim', ['source' => 'free_claim']);
+            $finalizer->apply($transaction, 'success', 'free_claim', [
+                'source' => 'free_claim',
+                'referral_code' => $referralCode,
+                'discount_amount' => $discountAmount,
+            ]);
 
             // Tamu dengan akun tanpa password langsung masuk — modal checkout
             // menawarkan tombol "Lihat Halaman Produk" yang membuka materi.
@@ -156,7 +174,7 @@ class CheckoutController extends Controller
 
         $proofPath = $isManual ? $this->saveImageAsWebp($request->file('proof'), 'payments') : null;
         try {
-            $transaction = DB::transaction(function () use ($validated, $user, $grandTotal, $products, $linePrices, $isManual, $proofPath, $paymentMethod, $purpose, $isDonation) {
+            $transaction = DB::transaction(function () use ($validated, $user, $grandTotal, $products, $linePrices, $isManual, $proofPath, $paymentMethod, $purpose, $isDonation, $referralCode, $discountAmount) {
                 $transaction = null;
                 if (! empty($validated['active_trx'])) {
                     $transaction = Transaction::where('transaction_code', $validated['active_trx'])
@@ -171,7 +189,13 @@ class CheckoutController extends Controller
                 }
 
                 if ($transaction) {
-                    $transaction->update(['total_amount' => $grandTotal, 'snap_token' => null, 'purpose' => $purpose]);
+                    $transaction->update([
+                        'total_amount' => $grandTotal,
+                        'referral_code' => $referralCode,
+                        'discount_amount' => $discountAmount,
+                        'snap_token' => null,
+                        'purpose' => $purpose,
+                    ]);
                     $transaction->items()->delete();
                     $transaction->payment?->delete();
                 } else {
@@ -180,6 +204,8 @@ class CheckoutController extends Controller
                         'user_id' => $user->id,
                         'purpose' => $purpose,
                         'total_amount' => $grandTotal,
+                        'referral_code' => $referralCode,
+                        'discount_amount' => $discountAmount,
                         'status' => 'pending',
                     ]);
                 }
@@ -248,13 +274,18 @@ class CheckoutController extends Controller
                     'email' => $user->email,
                     'phone' => $request->phone,
                 ],
-                'item_details' => $itemDetails,
                 'callbacks' => [
                     'finish' => url('/dashboard'),
                     'unfinish' => url('/dashboard'),
                     'error' => url('/checkout'),
                 ],
             ];
+
+            // Midtrans menolak item_details yang jumlahnya tidak sama dengan
+            // gross_amount; saat ada diskon cukup kirim total akhirnya saja.
+            if ((int) $discountAmount === 0) {
+                $params['item_details'] = $itemDetails;
+            }
 
             $snapToken = Snap::getSnapToken($params);
             $transaction->update(['snap_token' => $snapToken]);
@@ -285,6 +316,37 @@ class CheckoutController extends Controller
                 'payment_method_id' => 'Gagal terhubung ke gateway pembayaran. Silakan coba lagi atau gunakan transfer bank.',
             ]);
         }
+    }
+
+    /**
+     * Pratinjau potongan kode referral sebelum checkout. Proses checkout tetap
+     * menghitung ulang potongan dari server, jadi nilai dari endpoint ini hanya
+     * untuk tampilan.
+     */
+    public function applyReferral(Request $request, ReferralDiscount $referralDiscount)
+    {
+        $validated = $request->validate([
+            'referral_code' => 'required|string|max:40',
+            'cart' => 'required|array|min:1|max:50',
+            'cart.*.id' => 'nullable|required_without:cart.*.package_slug|integer|distinct|exists:products,id',
+            'cart.*.package_slug' => 'nullable|required_without:cart.*.id|string|distinct',
+            'cart.*.donation_amount' => 'nullable|numeric|min:0|max:100000000',
+        ]);
+
+        [$products, $linePrices, $itemDetails, $grandTotal, $isDonation] = $this->resolveCart($validated['cart']);
+
+        $referral = $referralDiscount->resolve($validated['referral_code'], $linePrices);
+
+        return response()->json([
+            'valid' => true,
+            'code' => $referral['code']->code,
+            'name' => $referral['code']->name,
+            'discount_type' => $referral['code']->discount_type,
+            'discount_value' => (float) $referral['code']->discount_value,
+            'discount_amount' => $referral['amount'],
+            'subtotal' => $grandTotal,
+            'total' => max(0, $grandTotal - $referral['amount']),
+        ]);
     }
 
     public function uploadProof(Request $request, Transaction $transaction)

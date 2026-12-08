@@ -250,6 +250,106 @@
 
 .checkout-notice { padding: 18px; border-radius: 10px; background: #f7f3f4; color: #67555c; font-size: 16px; line-height: 1.55; }
 
+/* Kode referral */
+.checkout-referral {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ded4d7;
+    border-radius: 14px;
+    background: #fbfcff;
+}
+
+.checkout-referral__head { display: flex; align-items: flex-start; gap: 12px; }
+
+.checkout-referral__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgba(102, 8, 16, .1);
+    color: #660810;
+}
+
+.checkout-referral__head h3 { margin: 0 0 4px; color: #171316; font-size: 16px; font-weight: 700; }
+.checkout-referral__head p { margin: 0; color: #67555c; font-size: 16px; line-height: 1.6; }
+
+.checkout-referral__form { display: flex; gap: 10px; align-items: stretch; }
+
+.checkout-referral__form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    padding: 12px 15px;
+    border: 1px solid #d8cdd1;
+    border-radius: 10px;
+    outline: 0;
+    background: #fff;
+    color: #171316;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.checkout-referral__form input::placeholder { color: #67555c; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.checkout-referral__form input:focus { border-color: #660810; box-shadow: 0 0 0 3px rgba(102, 8, 16, .1); }
+
+.checkout-referral__apply {
+    flex: 0 0 auto;
+    min-height: 52px;
+    padding: 12px 22px;
+    border: 1px solid #660810;
+    border-radius: 10px;
+    background: #fff;
+    color: #660810;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease;
+}
+
+.checkout-referral__apply:hover:not(:disabled) { background: #660810; color: #fff; }
+.checkout-referral__apply:disabled { cursor: progress; opacity: .62; }
+
+.checkout-referral__applied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid rgba(31, 122, 63, .35);
+    border-radius: 10px;
+    background: rgba(40, 167, 69, .08);
+}
+
+.checkout-referral__applied > div { display: grid; gap: 3px; min-width: 0; }
+.checkout-referral__applied strong { color: #171316; font-size: 16px; letter-spacing: .04em; }
+.checkout-referral__applied span { color: #3f4a43; font-size: 16px; line-height: 1.45; }
+
+.checkout-referral__remove {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #d8cdd1;
+    border-radius: 999px;
+    background: #fff;
+    color: #67555c;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.checkout-referral__remove:hover { border-color: #660810; color: #660810; }
+.checkout-referral__error { margin: 0; color: #a3232f; font-size: 16px; font-weight: 600; line-height: 1.5; }
+
+.order-discount strong { color: #1f7a3f; }
+
 /* Donasi (pay-what-you-want) */
 .checkout-donation {
     display: grid;
@@ -375,6 +475,8 @@
     .checkout-layout { padding-top: 24px; }
     .checkout-fields { grid-template-columns: 1fr; }
     .checkout-field:last-child { grid-column: auto; }
+    .checkout-referral__form { flex-direction: column; }
+    .checkout-referral__apply { width: 100%; }
     .checkout-panel__footer { align-items: stretch; flex-direction: column; }
     .checkout-panel__footer .checkout-button { width: 100%; }
     .checkout-actions { align-items: stretch; flex-direction: column-reverse; }

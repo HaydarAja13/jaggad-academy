@@ -799,6 +799,11 @@ button {
     min-height: 26px;
 }
 
+/* Petak tanpa pion tidak perlu menyisihkan ruang kosong 26px. */
+.cv-tile__players:empty {
+    display: none;
+}
+
 .cv-pip {
     display: inline-flex;
     align-items: center;
@@ -2081,22 +2086,20 @@ button {
 
 /* ---------- Responsif ---------- */
 
-/* Papan butuh lebar nyata untuk 16 petak bernapas; 4 kolom baru masuk di 900px. */
 @media (min-width: 720px) {
     .cv-decks {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* 4 kolom menjaga papan tetap 4 baris di tablet, bukan 8 baris yang melelahkan. */
+    .cv-board {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 1200px) {
     .cv-decks {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 900px) {
-    .cv-board {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
@@ -2112,12 +2115,48 @@ button {
     }
 }
 
+/* Chrome tidak boleh memakan tiga baris di tablet: merek + aksi satu baris, tab satu baris. */
+@media (max-width: 900px) {
+    .cv-nav__inner {
+        gap: 12px;
+    }
+
+    .cv-brand__sub {
+        display: none;
+    }
+
+    .cv-tabs {
+        order: 3;
+        width: 100%;
+        border-radius: var(--cv-radius-surface);
+    }
+
+    .cv-nav__actions {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .cv-sessionbar__controls,
+    .cv-sessionbar__right {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cv-inline-field .cv-select {
+        max-width: 300px;
+    }
+
+    .cv-seg {
+        padding: 0 12px;
+    }
+}
+
 @media (max-width: 720px) {
     :root {
-        --cv-gutter: 20px;
-        --cv-gap-section: 20px;
-        --cv-gap-panel: 20px;
-        --cv-pad-panel: 20px;
+        --cv-gutter: 16px;
+        --cv-gap-section: 16px;
+        --cv-gap-panel: 14px;
+        --cv-pad-panel: 16px;
     }
 
     .cv-nav__inner,
@@ -2238,6 +2277,68 @@ button {
     .cv-playerbar__actions {
         margin-left: 0;
     }
+
+    .cv-playerbar {
+        padding: 12px 14px;
+    }
+
+    .cv-board-shell {
+        padding: 10px;
+    }
+
+    .cv-board {
+        gap: 8px;
+    }
+
+    .cv-tile {
+        min-height: 120px;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .cv-tile__num {
+        min-width: 32px;
+        min-height: 28px;
+    }
+
+    .cv-station__head {
+        padding: 16px var(--cv-pad-panel);
+    }
+
+    .cv-station__body {
+        gap: 14px;
+    }
+
+    .cv-station__title {
+        font-size: 1.125rem;
+    }
+
+    .cv-prompt,
+    .cv-lens,
+    .cv-whisper {
+        padding: 14px 16px;
+    }
+
+    .cv-prompt__q {
+        font-size: 1rem;
+    }
+
+    .cv-note {
+        padding-top: 14px;
+    }
+
+    .cv-guide {
+        gap: 20px;
+    }
+
+    .cv-guide__modes {
+        gap: 20px;
+        padding-top: 20px;
+    }
+
+    .cv-guide__zones {
+        padding-top: 20px;
+    }
 }
 
 @media (max-width: 460px) {
@@ -2266,7 +2367,7 @@ button {
     }
 
     .cv-tab {
-        min-height: 48px;
+        min-height: 44px;
         padding: 4px;
         line-height: 1.2;
         text-align: center;
@@ -2278,36 +2379,40 @@ button {
     }
 
     .cv-legend {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 2px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
     }
 
     .cv-inline-field {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 4px;
+        gap: 8px;
     }
 
     .cv-sessionbar__right {
         display: flex;
-        flex-direction: column;
-        align-items: stretch;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
         gap: 8px;
     }
 
     .cv-turn {
         justify-content: flex-start;
-        padding: 0 14px;
+        gap: 6px;
+        padding: 0 12px;
     }
 
     .cv-turn span {
         white-space: nowrap;
     }
 
+    .cv-sessionbar__right .cv-btn {
+        padding: 0 12px;
+    }
+
     .cv-legend__item {
         min-height: 32px;
-        padding: 0 2px;
+        padding: 0 8px;
         border: 0;
         background: transparent;
     }
@@ -2317,8 +2422,9 @@ button {
     }
 
     .cv-tile {
-        min-height: 140px;
-        padding: 14px;
+        min-height: 108px;
+        gap: 6px;
+        padding: 10px;
     }
 
     .cv-scale__grid {

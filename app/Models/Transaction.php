@@ -17,11 +17,18 @@ class Transaction extends Model
         'user_id',
         'consultation_appointment_id',
         'total_amount',
+        'referral_code',
+        'discount_amount',
         'status',
         'snap_token',
         'paid_at',
         'payment_type',
         'payment_payload',
+    ];
+
+    protected $casts = [
+        'total_amount' => 'decimal:2',
+        'discount_amount' => 'decimal:2',
     ];
 
     public function getRouteKeyName()
