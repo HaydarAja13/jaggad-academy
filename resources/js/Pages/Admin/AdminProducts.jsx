@@ -10,6 +10,7 @@ export default function AdminProducts({ dbProducts = [] }) {
     const [search, setSearch] = useState('');
     const [category, setCategory] = useState('all');
     const [status, setStatus] = useState('all');
+    const [created, setCreated] = useState('all');
     const [deleteConfirm, setDeleteConfirm] = useState(null);
 
     const items = dbProducts.map(dbP => ({
@@ -21,19 +22,31 @@ export default function AdminProducts({ dbProducts = [] }) {
         pricing_type: dbP.pricing_type,
         status: dbP.status || 'draft',
         sold: Number(dbP.sold_count || 0),
+        createdAt: dbP.created_at,
         thumbnail: getStorageUrl(dbP.image)
     }));
 
     const categories = [...new Set(items.map(product => product.category))].sort((a, b) => a.localeCompare(b));
     const query = search.trim().toLowerCase();
+    const formatCreated = value => value
+        ? new Date(value).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+        : '—';
+    const ageDays = value => (Date.now() - new Date(value).getTime()) / 86400000;
+    const matchesCreated = product => {
+        if (created === 'all') return true;
+        if (!product.createdAt) return false;
+        const days = ageDays(product.createdAt);
+        return created === 'old' ? days > 90 : days <= Number(created);
+    };
     const filtered = items.filter(product => (
         (category === 'all' || product.category === category)
         && (status === 'all' || product.status === status)
+        && matchesCreated(product)
         && [product.title, product.slug, product.category].some(value => value.toLowerCase().includes(query))
     ));
     const totalSold = items.reduce((total, product) => total + product.sold, 0);
     const draftCount = items.filter(product => product.status === 'draft').length;
-    const hasFilters = Boolean(query) || category !== 'all' || status !== 'all';
+    const hasFilters = Boolean(query) || category !== 'all' || status !== 'all' || created !== 'all';
 
     const openAdd = () => router.get(route('admin.products.create'));
     const openEdit = (p) => router.get(route('admin.products.edit', p.slug));
@@ -139,12 +152,22 @@ export default function AdminProducts({ dbProducts = [] }) {
                                     <option value="draft">Draft</option>
                                 </select>
                             </label>
+                            <label className="products-select">
+                                <span className="sr-only">Filter waktu dibuat</span>
+                                <select value={created} onChange={event => setCreated(event.target.value)}>
+                                    <option value="all">Semua waktu</option>
+                                    <option value="7">7 hari terakhir</option>
+                                    <option value="30">30 hari terakhir</option>
+                                    <option value="90">3 bulan terakhir</option>
+                                    <option value="old">Lebih dari 3 bulan</option>
+                                </select>
+                            </label>
                         </div>
                     </div>
                     <div className="admin-table-wrap">
                         <table className="admin-table products-table">
                             <thead>
-                                <tr><th>Produk</th><th>Kategori</th><th>Status</th><th>Harga</th><th>Terjual</th><th>Aksi</th></tr>
+                                <tr><th>Produk</th><th>Kategori</th><th>Status</th><th>Harga</th><th>Terjual</th><th>Dibuat</th><th>Aksi</th></tr>
                             </thead>
                             <tbody>
                                 {filtered.map(p => (
@@ -170,6 +193,7 @@ export default function AdminProducts({ dbProducts = [] }) {
                                         </td>
                                         <td data-label="Harga"><strong className="product-price">{p.pricing_type === 'donation' ? 'Donasi' : formatPriceOrFree(p.price)}</strong></td>
                                         <td data-label="Terjual"><span className="product-sold">{p.sold.toLocaleString('id-ID')}</span></td>
+                                        <td data-label="Dibuat"><time className="product-created" dateTime={p.createdAt}>{formatCreated(p.createdAt)}</time></td>
                                         <td data-label="Aksi">
                                             <div className="product-actions">
                                                 <button type="button" className="product-edit" onClick={() => openEdit(p)}>
@@ -193,13 +217,13 @@ export default function AdminProducts({ dbProducts = [] }) {
                                 ))}
                                 {filtered.length === 0 && (
                                     <tr>
-                                        <td colSpan="6">
+                                        <td colSpan="7">
                                             <div className="products-empty">
                                                 <Search size={28} aria-hidden="true" />
                                                 <h3>Produk tidak ditemukan</h3>
-                                                <p>Coba kata kunci, kategori, atau status lain.</p>
+                                                <p>Coba kata kunci, kategori, status, atau waktu lain.</p>
                                                 {hasFilters && (
-                                                    <button type="button" onClick={() => { setSearch(''); setCategory('all'); setStatus('all'); }}>
+                                                    <button type="button" onClick={() => { setSearch(''); setCategory('all'); setStatus('all'); setCreated('all'); }}>
                                                         Reset filter
                                                     </button>
                                                 )}

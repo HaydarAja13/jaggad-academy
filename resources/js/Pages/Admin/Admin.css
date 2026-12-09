@@ -3354,9 +3354,11 @@
 }
 
 .product-price,
-.product-sold {
+.product-sold,
+.product-created {
     color: var(--products-ink);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .product-actions {
