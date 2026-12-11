@@ -131,6 +131,10 @@
               <span class="cv-deck__label">Konteks</span>
               <span class="cv-deck__title">Kartu Segmen</span>
             </button>
+            <button type="button" data-deck="case" class="deck-btn cv-deck">
+              <span class="cv-deck__label">Simulasi & Dilema</span>
+              <span class="cv-deck__title">Studi Kasus</span>
+            </button>
             <button type="button" data-deck="clean" class="deck-btn cv-deck">
               <span class="cv-deck__label">David Grove</span>
               <span class="cv-deck__title">Clean Language</span>
@@ -481,18 +485,32 @@
         name: 'Business Coaching',
         lens: 'Fokus pada 5 pilar proses bisnis (Manual NCA hlm. 43): Customer, Marketing, Financial & Accounting, Proses Bisnis, dan Sumber Daya Manusia.',
         cards: [
-          { q: 'Di antara 5 pilar bisnis (Customer, Marketing, Financial & Accounting, Proses Bisnis, SDM), pilar mana yang saat ini menjadi bottleneck terbesar pertumbuhan Anda?', f: 'Lokalisir masalah menjadi angka/fakta spesifik dengan Meta Model.' },
-          { q: 'Apa hasil akhir konkret yang ingin Anda lihat di laporan arus kas, retensi pelanggan, atau operasional bisnis Anda 90 hari ke depan?', f: 'Pastikan dinyatakan positif dan berada dalam kendali pemilik bisnis.' },
-          { q: 'Sistem atau SOP apa yang bila hari ini berjalan otomatis tanpa kehadiran Anda penuh, akan langsung membebaskan 30% energi Anda?', f: 'Chunk down menjadi 1 langkah awal yang bisa didelegasikan minggu ini.' }
+          { q: '[BOTTLENECK 5 PILAR] Di antara 5 pilar bisnis (Customer, Marketing, Financial & Accounting, Proses Bisnis, SDM), pilar mana yang saat ini menjadi sumbatan terbesar pertumbuhan omzet atau profit Anda?', f: 'Lokalisir masalah menjadi angka/fakta spesifik dengan Meta Model (Seberapa banyak? Sejak kapan?).' },
+          { q: '[CUSTOMER] Apa alasan paling nyata pelanggan terbaik Anda memilih bertahan dan merekomendasikan bisnis Anda—dan bagaimana cara melipatgandakan pengalaman itu?', f: 'Gali bukti indrawi (VAKOG) dari umpan balik pelanggan nyata.' },
+          { q: '[CUSTOMER] Di titik mana pelanggan paling sering kecewa atau berhenti membeli ulang, dan perbaikan proses apa yang 100% berada dalam kendali Anda minggu ini?', f: 'Ubah keluhan soal pasar menjadi Well-Formed Outcome internal.' },
+          { q: '[MARKETING] Saluran pemasaran mana yang selama ini menyedot biaya/energi paling besar tapi konversinya paling tipis—dan eksperimen baru apa yang layak diuji 14 hari ke depan?', f: 'Gunakan paradigma Coping Exploration: hentikan yang tidak efektif.' },
+          { q: '[MARKETING] Jika calon pelanggan ideal mendengar pesan promosi Anda dalam 10 detik, nilai pembeda apa yang langsung membuat mereka yakin untuk menghubungi Anda?', f: 'Uji kejelasan positioning dengan pertanyaan Clean Language.' },
+          { q: '[FINANCIAL & ACCOUNTING] Angka keuangan mana (margin, arus kas, piutang, atau kebocoran biaya) yang paling sering Anda hindari untuk dilihat, dan apa yang terjadi bila Anda memantaunya rutin tiap pekan?', f: 'Ubah kecemasan finansial menjadi ukuran objektif & target 90 hari.' },
+          { q: '[FINANCIAL & ACCOUNTING] Jika Anda harus menaikkan profit bersih 15% tanpa menambah modal baru, pos pemborosan atau strategi harga mana yang paling cepat memberi dampak?', f: 'Chunk down menjadi 1 keputusan finansial paling mudah hari ini.' },
+          { q: '[PROSES BISNIS] Pekerjaan operasional apa yang masih sangat bergantung pada kehadiran Anda pribadi, dan SOP sederhana apa yang bisa membuatnya berjalan otomatis?', f: 'Tentukan 1 alur kerja yang siap didelegasikan minggu ini.' },
+          { q: '[PROSES BISNIS] Di mata pelanggan dan tim internal, tahap proses bisnis mana yang paling lambat atau sering memicu kesalahan berulang?', f: 'Gunakan Perceptual Position: lihat proses dari kacamata staf lapangan & pelanggan.' },
+          { q: '[SDM BISNIS] Orang kunci (key person) seperti apa yang paling dibutuhkan bisnis Anda untuk naik kelas tahun ini, dan apa yang perlu Anda siapkan agar talenta terbaik betah bertumbuh bersama Anda?', f: 'Tinjau kembali sistem kompensasi, budaya, dan kejelasan peran.' }
         ]
       },
       managerial: {
         name: 'Managerial Coaching',
-        lens: 'Fokus pada 8 tugas manajerial (Manual NCA hlm. 45): Recruitment, Selection, Placement, Remuneration, Disciplining, Performance Management, Org Development, Training & Development + Gaya Kepemimpinan Situasional (Telling, Selling, Participating, Delegating).',
+        lens: 'Fokus pada 8 tugas manajerial (Manual NCA hlm. 45): Recruitment, Selection, Placement, Remuneration, Disciplining, Performance Management, Org Development, Training & Development + Gaya Kepemimpinan Situasional (Inventori 1 & Form 14–17).',
         cards: [
-          { q: 'Melihat tingkat kematangan tim Anda saat ini (Form 16), anggota tim mana yang sedang butuh gaya Telling, Selling (Coaching), Participating, atau Delegating?', f: 'Cek apakah gaya memimpin Anda sudah selaras dengan kematangan bawahan.' },
-          { q: 'Pada fungsi manajerial (Placement, Disciplining, Performance Management, Training & Development), area mana yang paling sering memicu gesekan atau kebocoran kinerja?', f: 'Ubah keluhan tentang karyawan menjadi outcome perilaku yang diharapkan.' },
-          { q: 'Apa satu percakapan umpan balik (feedback) yang selama ini Anda tunda, yang bila dilakukan dengan rapport baik akan mengubah performa tim?', f: 'Latih kalimat pembuka menggunakan pola Accept–Utilize.' }
+          { q: '[KEPEMIMPINAN SITUASIONAL] Melihat tingkat kematangan tim Anda saat ini (Form 16), anggota tim mana yang sedang butuh gaya Telling, Selling (Coaching), Participating, atau Delegating?', f: 'Cek apakah gaya dominan Anda justru menghambat kemandirian staf senior atau membiarkan staf baru kebingungan.' },
+          { q: '[RECRUITMENT & SELECTION] Kesalahan pola rekrutmen atau seleksi apa yang pernah berulang di tim Anda, dan kriteria perilaku konkret apa yang wajib diuji pada kandidat berikutnya?', f: 'Pisahkan asumsi kesan pertama dari indikator kompetensi terukur.' },
+          { q: '[PLACEMENT] Adakah anggota tim yang kinerjanya rendah bukan karena malas, melainkan salah penempatan peran? Bagaimana memetakan kekuatan utamanya ke posisi yang lebih tepat?', f: 'Gunakan Form 16 (Analisa Kematangan Bawahan) & Resources Exploration.' },
+          { q: '[REMUNERATION & MOTIVASI] Selain gaji, bentuk pengakuan atau insentif non-finansial apa yang paling menggerakkan motivasi intrinsik masing-masing anggota tim Anda?', f: 'Amati Meta Program tim: siapa yang Moving Toward (target/bonus) vs Moving Away (aman/jelas)?' },
+          { q: '[DISCIPLINING] Saat menghadapi pelanggaran disiplin atau keterlambatan target berulang, bagaimana cara Anda menegur secara tegas tanpa merusak rapport dan harga diri karyawan?', f: 'Latih kalimat pembuka Accept–Utilize lalu fokus pada perilaku & akibatnya (Form 6).' },
+          { q: '[PERFORMANCE MANAGEMENT] Indikator kinerja (KPI) apa di tim Anda yang masih kabur sehingga sering memicu salah paham saat evaluasi, dan bagaimana merumuskannya secara spesifik?', f: 'Terapkan 7 syarat Form 5 agar target dipahami sama oleh atasan dan bawahan.' },
+          { q: '[PROBLEM KARYAWAN — FORM 17] Untuk satu bawahan yang sedang bermasalah, apakah akarnya ada di area Perusahaan (Peraturan/Performance) atau Di Luar Pekerjaan (Fisik/Keuangan/Psikis)?', f: 'Tentukan peran tepat Anda: apakah perlu Instruktur, Coach, Counselor, atau Mentor (Form 14)?' },
+          { q: '[TRAINING & DEVELOPMENT] Keterampilan paling krusial apa yang bila dikuasai tim Anda dalam 60 hari ke depan akan langsung memangkas beban koreksi kerja Anda hingga separuh?', f: 'Susun rencana pendampingan mikro mingguan, bukan sekadar pelatihan satu kali.' },
+          { q: '[ORGANIZATIONAL DEVELOPMENT] Kebiasaan rapat, koordinasi lintas divisi, atau alur delegasi apa yang paling sering memicu gesekan—dan aturan main baru apa yang bisa disepakati bersama tim?', f: 'Gunakan Perceptual Position dari sudut pandang divisi lain.' },
+          { q: '[KESIAPAN PROMOSI — FORM 15] Jika besok Anda dipromosikan naik satu tingkat, siapa kandidat pengganti Anda saat ini dan 2 tugas kunci apa yang bisa mulai Anda delegasikan bulan ini?', f: 'Gunakan Form 15 untuk memetakan celah kematangan diri & kaderisasi.' }
         ]
       },
       executive: {
@@ -710,6 +728,34 @@
       }
     ];
 
+    const SEGMENT_CASES = {
+      business: [
+        { q: '[KASUS BISNIS • OMZET VS PROFIT] Omzet bisnis Anda naik 40% dalam 6 bulan terakhir, tetapi saldo kas justru menipis dan Anda makin kelelahan mengurus operasional harian. Sebagai Business Coach/Owner, masalah mana yang Anda ranking #1 dan keputusan apa yang diambil minggu ini?', f: 'Bedah memakai 5 Pilar Bisnis (Financial, Proses Bisnis, SDM) & Chunk Down langkah pertama.' },
+        { q: '[KASUS BISNIS • KETERGANTUNGAN OWNER] Setiap kali Anda cuti 3 hari, komplain pelanggan melonjak dan tim selalu menelepon untuk keputusan kecil. Bagaimana Anda mengubah kondisi ini menjadi Well-Formed Outcome 90 hari?', f: 'Uji dengan Change Equation (D×V×F > R): apa yang sebenarnya menahan Anda melepas kendali?' },
+        { q: '[KASUS BISNIS • PERANG HARGA] Kompetitor baru memangkas harga 25% sehingga 2 klien lama mulai meminta diskon besar. Dari sudut pandang Customer, Marketing, dan Financial, langkah strategis apa yang paling sehat?', f: 'Gunakan Perceptual Position (Diri, Klien Kritis, Pengamat Netral) sebelum memutuskan.' },
+        { q: '[KASUS BISNIS • KEBOCORAN & TIM] Anda mencurigai ada kebocoran stok/biaya di cabang atau gudang, namun kepala operasionalnya adalah orang lama yang sangat loyal. Bagaimana strategi percakapan dan perbaikan sistemnya?', f: 'Ubah kalimat Problem menjadi Outcome sistem kontrol yang objektif dan ekologis.' },
+        { q: '[KASUS BISNIS • STAGNASI MARKETING] Biaya iklan digital terus naik sementara jumlah prospek berkualitas turun. Upaya lama mana yang harus segera dihentikan (Coping) dan aset pelanggan lama mana yang belum dimanfaatkan (Resources)?', f: 'Rancang 1 eksperimen retensi/referral dalam 7 hari ke depan.' }
+      ],
+      managerial: [
+        { q: '[KASUS MANAJERIAL • STAF SENIOR MENOLAK TUGAS] Karyawan paling senior dan kompeten di tim Anda menolak proyek baru dengan nada defensif karena merasa beban kerjanya tidak adil (Inventori 1 #8 & #20). Gaya Kepemimpinan Situasional apa yang paling tepat dan apa kalimat pembuka Anda?', f: 'Bandingkan efek gaya Telling vs Participating/Selling, lalu latih respon Accept–Utilize.' },
+        { q: '[KASUS MANAJERIAL • STAR PERFORMER TIBA-TIBA TURUN] Anggota tim yang biasanya sangat produktif dan tepat waktu tiba-tiba terlambat menyerahkan 2 laporan penting berturut-turut (Inventori 1 #1 & Form 17). Bagaimana Anda menggali akarnya tanpa menghakimi?', f: 'Cek apakah pemicunya di area Performance/Peraturan atau Fisik/Keuangan/Psikis.' },
+        { q: '[KASUS MANAJERIAL • KARYAWAN BARU SEMANGAT TAPI BINGUNG] Staf baru sangat antusias belajar, tetapi belum memahami standar format laporan penting yang tenggatnya minggu depan (Inventori 1 #2 & #13). Langkah penyeliaan spesifik apa yang Anda terapkan?', f: 'Terapkan gaya Telling/Directing yang jelas tanpa memadamkan antusiasmenya.' },
+        { q: '[KASUS MANAJERIAL • KONFLIK LINTAS TIM] Atasan sering melimpahkan pekerjaan divisi lain yang tak tuntas ke tim Anda, membuat tim Anda burnout dan manajer lain tampak menjauh (Latihan 11 #4). Bagaimana Anda melakukan Reframing dan negosiasi ulang batas kerja?', f: 'Gunakan Meta Model untuk memetakan fakta beban kerja lalu susun skenario percakapan asertif.' },
+        { q: '[KASUS MANAJERIAL • RAPAT PASIF & KURANG INISIATIF] Saat Anda berhalangan hadir atau terlambat 30 menit, rapat tim tidak kunjung dimulai dan tim menunggu arahan penuh dari Anda (Inventori 1 #10). Perubahan budaya delegasi apa yang perlu Anda bangun mulai pekan ini?', f: 'Chunk Down 1 peran kepemimpinan rapat yang langsung didelegasikan ke anggota tim.' }
+      ],
+      life: [
+        { q: '[KASUS LIFE • KARIR VS KELUARGA] Skor Karir & Keuangan Anda mencapai 8/10, namun skor Keluarga dan Kesehatan turun ke 4/10. Langkah mikro apa yang bisa menggeser skor terendah naik +1 tanpa mengorbankan prestasi kerja?', f: 'Gunakan Roda Hidup dan Value (Chunk Up) untuk menyelaraskan prioritas.' },
+        { q: '[KASUS LIFE • BUNTU & MENUNDA] Anda tahu persis perubahan baik apa yang perlu dimulai, tetapi selalu tertunda selama berbulan-bulan. Jika memakai Change Equation (D×V×F > R), komponen mana yang paling lemah?', f: 'Kecilkan First Step (F) hingga bisa dilakukan dalam 15 menit hari ini.' }
+      ],
+      executive: [
+        { q: '[KASUS EXECUTIVE • SILO DIREKSI] Dua direktur utama berbeda pandangan tajam soal ekspansi produk vs efisiensi biaya sehingga keputusan strategis tertahan 2 kuartal. Bagaimana Anda menyelaraskan mereka pada poros ROI & budaya organisasi?', f: 'Gunakan Perceptual Position dan Chunk Up ke tujuan bersama level organisasi.' },
+        { q: '[KASUS EXECUTIVE • TRANSFORMASI BUDAYA] Strategi baru perusahaan bagus di atas kertas, tetapi ditolak diam-diam oleh lapisan manajer menengah (fase Resistance–Chaos). Intervensi kepemimpinan puncak apa yang paling menentukan?', f: 'Petakan Driving vs Restraining Forces (Kurt Lewin).' }
+      ],
+      psychological: [
+        { q: '[KASUS PSIKOLOGIS • BURNOUT RINGAN] Anda merasa energi terkuras setiap bangun pagi dan mulai sinis terhadap rekan kerja (Inventori 3 Burnout). Batas sehat (boundary) dan kebiasaan pemulihan apa yang bisa dimulai minggu ini?', f: 'Ukur skala 0–10 dan pastikan rambu keselamatan jika butuh bantuan profesional.' }
+      ]
+    };
+
     const POWER_DECKS = {
       clean: {
         label: 'CLEAN LANGUAGE (DAVID GROVE)',
@@ -762,7 +808,7 @@
     const STORAGE_KEY = 'nlp_coach_vehicle_state_v1';
     const SEGMENT_KEYS = Object.keys(SEGMENTS);
     const TAB_KEYS = ['board', 'tools', 'guide'];
-    const DECK_TYPES = ['station', 'segment', 'clean', 'meta', 'reframe', 'assignment'];
+    const DECK_TYPES = ['station', 'segment', 'case', 'clean', 'meta', 'reframe', 'assignment'];
     const MAX_PLAYERS = 6;
     const MAX_TEXT = 2000;
 
@@ -809,7 +855,7 @@
       activeTab: 'board', // 'board' | 'tools' | 'guide'
       currentTurn: 0,
       selectedTileId: 1,
-      activeDeckType: 'station', // 'station' | 'segment' | 'clean' | 'meta' | 'reframe' | 'assignment'
+      activeDeckType: 'station', // 'station' | 'segment' | 'case' | 'clean' | 'meta' | 'reframe' | 'assignment'
       promptIndex: 0,
       players: [createPlayer(0, 'Coachee 1')],
       notes: [],
@@ -1339,6 +1385,11 @@
         deckLabel = `KARTU SEGMEN • ${seg.name.toUpperCase()}`;
         techTag = seg.name;
         whisperText = seg.lens;
+      } else if (state.activeDeckType === 'case') {
+        deckCards = SEGMENT_CASES[state.segment] || SEGMENT_CASES.business;
+        deckLabel = `STUDI KASUS • ${seg.name.toUpperCase()}`;
+        techTag = 'Case Study & Roleplay (NCA)';
+        whisperText = 'Gunakan kasus ini untuk memicu refleksi cepat di Group Coaching atau simulasi 1-on-1. Minta Coachee menjawab dari sudut pandang nyata, lalu perdalam dengan PRO Model atau Perceptual Position.';
       } else if (POWER_DECKS[state.activeDeckType]) {
         const pd = POWER_DECKS[state.activeDeckType];
         deckCards = pd.cards;

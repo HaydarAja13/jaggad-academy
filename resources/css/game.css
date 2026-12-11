@@ -57,6 +57,8 @@
     --cv-deck-reframe-tint: rgba(180, 83, 9, 0.1);
     --cv-deck-assignment: #be123c;
     --cv-deck-assignment-tint: rgba(190, 18, 60, 0.09);
+    --cv-deck-case: #ea580c;
+    --cv-deck-case-tint: rgba(234, 88, 12, 0.09);
 
     --cv-ok: #1f7a3f;
     --cv-ok-tint: rgba(40, 167, 69, 0.12);
@@ -851,6 +853,11 @@ button {
     --deck-tint: var(--cv-deck-assignment-tint);
 }
 
+.cv-deck[data-deck="case"] {
+    --deck: var(--cv-deck-case);
+    --deck-tint: var(--cv-deck-case-tint);
+}
+
 .cv-deck {
     position: relative;
     display: flex;
@@ -948,6 +955,11 @@ button {
 .cv-station[data-deck="segment"] {
     --prompt-accent: var(--cv-deck-segment);
     --prompt-tint: var(--cv-deck-segment-tint);
+}
+
+.cv-station[data-deck="case"] {
+    --prompt-accent: var(--cv-deck-case);
+    --prompt-tint: var(--cv-deck-case-tint);
 }
 
 .cv-station__head {
@@ -1928,6 +1940,10 @@ button {
     animation-delay: 350ms;
 }
 
+.cv-decks .cv-deck:nth-child(6) {
+    animation-delay: 375ms;
+}
+
 .cv-tile--enter {
     animation: cv-tile-enter 0.44s var(--cv-ease) both;
     animation-delay: calc(var(--enter-i, 0) * 26ms);
@@ -2099,7 +2115,7 @@ button {
 
 @media (min-width: 1200px) {
     .cv-decks {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
@@ -2418,7 +2434,7 @@ button {
     }
 
     .cv-decks {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .cv-tile {
